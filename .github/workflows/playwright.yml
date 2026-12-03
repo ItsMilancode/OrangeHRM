@@ -7,9 +7,14 @@ on:
   schedule:
     - cron: '0 18 * * *'  # Runs daily at midnight
 jobs:
+  
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    environment: QA
+    env:
+      App_Username: ${{ secrets.App_Username }}
+      App_Password: ${{ secrets.App_Password }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
