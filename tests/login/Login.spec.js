@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import logindata from '../testdata/logindata/logindata.json';
+import logindata from '../../testdata/logindata/logindata.json';
 
 test('Login with valid credentials', async ({ page }) => {
   await page.goto('/web/index.php/auth/login');

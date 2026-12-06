@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import logindata from '../testdata/logindata/logindata.json';
+import logindata from '../../testdata/logindata/logindata.json';
 //import empdata from '../testdata/addempdata/empdata.json';
 import { en, faker } from '@faker-js/faker';
 import { env } from 'node:process';
