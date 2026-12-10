@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: QA
     env:
-      App_Username: ${{ secrets.App_Username }}
-      App_Password: ${{ secrets.App_Password }}
+      APP_USERNAME: ${{ secrets.APP_USERNAME }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4

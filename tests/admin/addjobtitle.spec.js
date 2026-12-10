@@ -4,9 +4,9 @@ import { faker } from '@faker-js/faker';
 test('Add Job Title', async ({ page }) => {
     await page.goto('/web/index.php/auth/login');
     await page.locator('//input[@name = "username"]').click();
-    await page.locator('//input[@name = "username"]').fill(process.env.App_Username);
+    await page.locator('//input[@name = "username"]').fill(process.env.APP_USERNAME);
     await page.locator('//input[@name = "password"]').click();
-    await page.locator('//input[@name = "password"]').fill(process.env.App_Password);
+    await page.locator('//input[@name = "password"]').fill(process.env.APP_PASSWORD);
     await page.locator('//button[@type="submit"]').click();
 
     await expect(page.locator('//h6[text()="Dashboard"]')).toBeVisible();
