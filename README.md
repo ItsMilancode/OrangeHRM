@@ -7,9 +7,15 @@ This project contains end-to-end UI tests for the OrangeHRM demo application, wr
 - Login with valid credentials and verify the Dashboard
 - Login with invalid credentials and verify the error
 - Add a Job Title
+- Add and verify a Job Category
+- Add and verify a Work Shift
+- Add and verify a Skill with a 100-character description
+- Add and verify an Education level
+- Add and verify a License
 - Add and verify an Employment Status
 - Add and verify a Pay Grade
 - Add an Employee
+- Add and verify a Buzz post
 - Basic Playwright title and navigation examples
 
 The admin and employee tests create records in the shared demo environment. Names are generated dynamically where needed, so test data may remain in the application after a run.
@@ -59,9 +65,15 @@ Run an individual test file:
 ```powershell
 npx playwright test tests/login/Login.spec.js
 npx playwright test tests/admin/addjobtitle.spec.js
+npx playwright test tests/admin/addjobcategory.spec.js
+npx playwright test tests/admin/addworkshift.spec.js
+npx playwright test tests/admin/addskill.spec.js
+npx playwright test tests/admin/addeducation.spec.js
+npx playwright test tests/admin/addlicense.spec.js
 npx playwright test tests/admin/addemploymentstatus.spec.js
 npx playwright test tests/admin/addpaygrade.spec.js
 npx playwright test tests/PIM/addemployee.spec.js
+npx playwright test tests/Buzz/addpost.spec.js
 ```
 
 Run tests in headed mode or use the Playwright UI:
@@ -101,6 +113,11 @@ The GitHub Actions workflow at [.github/workflows/playwright.yml](.github/workfl
 |       `-- paygradedata.json
 |-- tests/
 |   |-- admin/
+|   |   |-- addjobcategory.spec.js
+|   |   |-- addworkshift.spec.js
+|   |   |-- addeducation.spec.js
+|   |   |-- addlicense.spec.js
+|   |   |-- addskill.spec.js
 |   |   |-- addemploymentstatus.spec.js
 |   |   |-- addjobtitle.spec.js
 |   |   `-- addpaygrade.spec.js
@@ -108,6 +125,8 @@ The GitHub Actions workflow at [.github/workflows/playwright.yml](.github/workfl
 |   |   `-- Login.spec.js
 |   |-- PIM/
 |   |   `-- addemployee.spec.js
+|   |-- Buzz/
+|   |   `-- addpost.spec.js
 |   `-- example.spec.js
 |-- playwright.config.js
 |-- package.json
