@@ -35,9 +35,9 @@ export default defineConfig({
     baseURL: 'https://opensource-demo.orangehrmlive.com',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "on",
+    trace: "on-first-retry",
     screenshots: "onfailure",
-    video: "on",
+    video: "on-first-retry",
   },
 
   /* Configure projects for major browsers */
