@@ -9,6 +9,12 @@ import { defineConfig, devices } from '@playwright/test';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 require('dotenv').config()
+if (!process.env.APP_USERNAME && process.env.App_Username) {
+  process.env.APP_USERNAME = process.env.App_Username;
+}
+if (!process.env.APP_PASSWORD && process.env.App_Password) {
+  process.env.APP_PASSWORD = process.env.App_Password;
+}
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
@@ -23,7 +29,7 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 2,
+  retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 2 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */

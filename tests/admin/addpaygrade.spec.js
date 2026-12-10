@@ -1,11 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
-import loginData from '../../testdata/logindata/logindata.json';
-import payGradeData from '../../testdata/paygradedata/paygradedata.json';
 
 test('Add and verify Pay Grade', async ({ page }) => {
   test.setTimeout(120000);
-  const payGradeName = `Pay Grade ${faker.person.jobType()}`;
+  const payGradeName = `Pay Grade ${faker.string.alphanumeric(8)}`;
 
   await page.goto('/web/index.php/auth/login', { waitUntil: 'domcontentloaded' });
 
@@ -28,5 +26,5 @@ test('Add and verify Pay Grade', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Edit Pay Grade' })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(page.getByRole('heading', { name: 'Pay Grades' })).toBeVisible();
-  await expect(page.getByRole('cell', { name: payGradeName })).toBeVisible();
+  await expect(page.getByRole('cell', { name: payGradeName, exact: true })).toBeVisible();
 });

@@ -4,8 +4,7 @@ import loginData from '../../testdata/logindata/logindata.json';
 import employmentStatusData from '../../testdata/employmentstatusdata/employmentstatusdata.json';
 
 test('Add and verify Employment Status', async ({ page }) => {
-  test.setTimeout(120000);
-  const employmentStatusName = `${employmentStatusData.statusPrefix} ${faker.person.jobType()}`;
+  const employmentStatusName = `${employmentStatusData.statusPrefix} ${faker.string.alphanumeric(8)}`;
 
   await page.goto('/web/index.php/auth/login', { waitUntil: 'domcontentloaded' });
 
@@ -25,5 +24,5 @@ test('Add and verify Employment Status', async ({ page }) => {
   await page.locator('form input').fill(employmentStatusName);
   await page.getByRole('button', { name: 'Save' }).click();
 
-  await expect(page.getByText(employmentStatusName, { exact: true })).toBeVisible();
+  await expect(page.getByRole('cell', { name: employmentStatusName })).toBeVisible();
 });
